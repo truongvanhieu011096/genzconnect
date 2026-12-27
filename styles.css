@@ -89,3 +89,20 @@ small,.muted{font-size:12px}
 .skill-detail textarea{width:100%;max-width:100%;padding:13px;border:1px solid #dce5f2;border-radius:12px;resize:vertical;font:500 14px/1.7 "Nunito",sans-serif}
 .skill-detail ul{padding-left:22px}
 .exam-track-card{min-height:0}
+
+
+/* 2026-12 · Diverse lesson activity stations */
+.variety-heading{margin:26px 0 12px}
+.variety-heading h3{margin:5px 0}
+.variety-grid{align-items:stretch}
+.variety-card{min-width:0}
+.flashcard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
+.flashcard{padding:13px;border:1px solid var(--line,#dbeafe);border-radius:16px;background:var(--surface,#f8fbff)}
+.flashcard summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:6px}
+.flashcard summary::-webkit-details-marker{display:none}
+.flashcard summary small,.flashcard>small{color:var(--muted,#64748b);font-size:.82rem}
+.flashcard[open]{background:var(--surface-2,#eef6ff)}
+.variety-card textarea,.variety-card input{width:100%;max-width:100%;margin:8px 0;padding:11px;border:1px solid var(--line,#dbeafe);border-radius:12px;font:inherit;box-sizing:border-box}
+.variety-card button{margin:5px 6px 5px 0}
+.variety-card ol{padding-left:22px;line-height:1.8}
+@media(max-width:640px){.flashcard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.variety-card{padding:16px}}
