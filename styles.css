@@ -44,7 +44,7 @@ small,.muted{font-size:12px}
 
 /* Use real flag image assets instead of platform emoji glyphs */
 .language-flag{overflow:hidden;padding:7px;background:#f3f6fc}
-.language-flag img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
+.language-flag img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px;aspect-ratio:3/2}
 .language-tile{cursor:pointer}
 
 
