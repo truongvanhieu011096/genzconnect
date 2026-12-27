@@ -77,3 +77,15 @@ small,.muted{font-size:12px}
 .exam-selected a{display:inline-block;margin:5px 0;color:#1f61d7;font-weight:800;text-decoration:none}
 .exam-note{display:block;margin-top:8px;color:#65758d}
 @media(max-width:600px){.exam-catalog{padding:16px}.exam-track-grid{grid-template-columns:1fr}.exam-track-card{min-height:0}}
+
+/* Detailed exam lesson sections */
+.skill-detail{padding:22px;line-height:1.75}
+.skill-detail h3{margin-top:0}
+.skill-detail details{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8faff}
+.skill-detail summary{cursor:pointer;font-weight:800;color:var(--blue)}
+.skill-question{padding:10px 0;border-bottom:1px solid var(--line)}
+.skill-question>b{display:block;margin-bottom:6px}
+.skill-grid{margin-top:18px}
+.skill-detail textarea{width:100%;max-width:100%;padding:13px;border:1px solid #dce5f2;border-radius:12px;resize:vertical;font:500 14px/1.7 "Nunito",sans-serif}
+.skill-detail ul{padding-left:22px}
+.exam-track-card{min-height:0}
