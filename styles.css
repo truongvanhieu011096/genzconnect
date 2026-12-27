@@ -4,3 +4,21 @@
 
 /* Rounded, friendly Vietnamese typography */
 h1,h2,h3,h4,aside h2,.hero h2,.stat b,.word,.pill,button,nav button{font-family:"Baloo 2","Nunito",sans-serif}h1,h2,h3,h4{font-weight:700;letter-spacing:.1px}button{font-weight:700}body{font-weight:500}
+
+
+/* Global typography: apply consistently to every interface element. */
+html,body,button,input,select,textarea,optgroup,option,label,a,p,li,span,small,strong,b,i,em,table,th,td{
+  font-family:"Nunito",sans-serif;
+}
+h1,h2,h3,h4,h5,h6,
+aside h2,.hero h2,.stat b,.word,.pill,
+button,nav button,.section-kicker{
+  font-family:"Baloo 2","Nunito",sans-serif;
+}
+input,select,textarea{
+  font-size:14px;
+  font-weight:600;
+}
+body{font-size:15px;line-height:1.6}
+p,li,label,.row,.choice,.notice{line-height:1.7}
+small,.muted{font-size:12px}
