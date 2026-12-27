@@ -58,7 +58,7 @@ function checkSkillAnswers(kind){
 }
 
 function renderLesson(){
- const s=state(),x=langs[li],n=Math.min(s.unlocked,4),z=lessons()[n],english=li===0&&level==="A1"&&window.GZC_ENGLISH_A1;
+ const s=state(),x=langs[li],n=Math.min(s.unlocked,4),z=lessons()[n],english=li===0&&level==="A1"&&window.GZC_ENGLISH_A1,stageName=selectedExamId()?"Nền tảng":level;
  const vocab=(english||z.vocabulary)?z.vocabulary.map(v=>'<div class="vocab-item"><div><b>'+v[0]+'</b> <span class="phonetic">'+v[1]+'</span><p>'+v[2]+'</p><small class="muted">'+v[3]+'</small></div><button onclick="speak('+JSON.stringify(v[0]).replace(/"/g,"&quot;")+')">🔊 Nghe</button></div>').join(''):'<div class="word">'+z.word+'</div><p>'+z.meaning+'</p><button onclick="speak('+JSON.stringify(z.word).replace(/"/g,"&quot;")+')">🔊 Nghe phát âm</button>';
  const grammar=(english||z.grammar)?'<p>'+z.grammar+'</p>':'<p>Hãy ghi nhớ mẫu câu và cách sử dụng trong tình huống giao tiếp thực tế.</p>';
  const dialogue=(english||z.dialogue)?(z.dialogue||[]).map((v,i)=>'<p class="dialogue-line"><b>'+v[0]+'</b>: '+v[1]+' <button class="speak-line" onclick="speakDialogue('+i+')">🔊</button></p>').join(''):'<p>'+z.word+'</p>';
