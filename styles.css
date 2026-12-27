@@ -46,3 +46,18 @@ small,.muted{font-size:12px}
 .language-flag{overflow:hidden;padding:7px;background:#f3f6fc}
 .language-flag img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
 .language-tile{cursor:pointer}
+
+
+/* Course-level catalogue and progression */
+.course-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.course-level-heading{grid-column:1/-1}
+.course-level-heading h3{margin:4px 0}
+.course-level-card{display:flex;align-items:center;gap:12px;min-height:112px;padding:15px;text-align:left;border:1px solid #e1e9f6;border-radius:17px;background:#fff;color:#1d2d49}
+.course-level-card:disabled{opacity:.62;cursor:not-allowed;background:#f4f6fa}
+.course-level-card.selected{border:2px solid #3978ef;background:#f1f6ff;box-shadow:0 5px 18px rgba(36,107,253,.1)}
+.course-level-tag{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#3978ef,#76a8ff);color:white;font:800 17px "Baloo 2",sans-serif}
+.course-level-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.course-level-copy b{font:800 16px "Baloo 2","Nunito",sans-serif}
+.course-level-copy small{font-size:11px;color:#66758c;line-height:1.35}
+.course-level-state{font-size:11px;font-weight:800;color:#3978ef;white-space:nowrap}
+@media(max-width:760px){.course-levels{grid-template-columns:1fr}.course-level-card{min-height:86px}.course-level-heading{grid-column:auto}}
