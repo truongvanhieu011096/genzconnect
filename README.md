@@ -1,17 +1,23 @@
-# GenZ-Connect V1.0
+# GenZ-Connect V1.1
 
-Nền tảng khởi tạo học ngoại ngữ cho cá nhân và gia đình. Gồm 10 ngôn ngữ, lộ trình bài học tuần tự, quiz đạt 80/100 mới mở bài tiếp theo, checkpoint sau 5 bài, XP/xu và nhiệm vụ hằng ngày.
+Nền tảng học ngoại ngữ cho cá nhân và gia đình. Phiên bản này bắt đầu chuẩn hóa nội dung tiếng Anh theo trình độ A1, đồng thời giữ cấu trúc mở rộng cho 9 ngôn ngữ còn lại.
 
-## Chạy thử
-Mở index.html hoặc deploy lên Cloudflare Pages (framework None, build command để trống, output directory /).
+## Chạy thử và triển khai
+Mở `index.html` hoặc deploy lên Cloudflare Pages (framework None, build command để trống, output directory `/`).
 
-## Có trong bản khởi tạo
-- Dashboard và chọn 10 ngôn ngữ.
-- 5 bài học mẫu mỗi ngôn ngữ, quiz cuối bài và khóa/mở bài.
-- +20 XP/+10 xu cho lần đầu vượt qua bài; +15 XP/+5 xu nhiệm vụ ngày.
-- Kiểm tra tổng hợp mở sau 5 bài.
-- Phát âm qua Speech Synthesis của trình duyệt.
+## Nội dung tiếng Anh A1 – Chặng 1
+- 5 bài học có mục tiêu và nội dung theo chủ đề: chào hỏi; gia đình; sinh hoạt hằng ngày; trường học; ôn tập.
+- Mỗi bài có từ vựng kèm phiên âm, nghĩa và ví dụ; mẫu câu giao tiếp; điểm ngữ pháp; hội thoại mẫu; nhiệm vụ thực hành.
+- Quiz 5 câu/bài, đạt 80/100 để mở bài tiếp theo.
+- Phản hồi từng câu và giải thích đáp án sau khi nộp bài.
+- Phát âm từ/cụm từ qua Speech Synthesis của trình duyệt.
+
+## Chức năng nền tảng hiện có
+- Chọn 10 ngôn ngữ và quản lý hồ sơ thành viên gia đình.
+- Lộ trình tuần tự, checkpoint sau 5 bài, XP/xu và nhiệm vụ hằng ngày.
 - Lưu tiến độ cục bộ trên trình duyệt.
 
-## Chưa tích hợp
-Supabase Auth/Database/RLS, đồng bộ đa thiết bị, AI Tutor, nhận diện giọng nói, audio bản ngữ, giáo trình hoàn chỉnh đã kiểm duyệt, CMS và kiểm thử E2E. Nội dung hiện tại là mẫu minh họa, không phải giáo trình đầy đủ.
+## Giới hạn hiện tại
+- Tiếng Anh mới có chặng nhập môn 5 bài; cần phát triển tiếp các chặng A1 và cấp độ cao hơn, đồng thời biên tập/kiểm định học thuật.
+- 9 ngôn ngữ còn lại vẫn đang dùng nội dung mẫu.
+- Chưa tích hợp Supabase Auth/Database/RLS, đồng bộ đa thiết bị, AI Tutor, nhận diện giọng nói, audio bản ngữ, CMS và kiểm thử E2E.
