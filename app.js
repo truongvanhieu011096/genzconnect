@@ -57,6 +57,34 @@ function checkSkillAnswers(kind){
  const el=$(kind+'-result');if(el)el.innerHTML='<div class="notice">Kết quả: '+score+'/'+p.questions.length+html+'</div>';
 }
 
+
+function renderVarietyActivity(z,n){
+ const vocab=z.vocabulary||[],patterns=z.patterns||[],dialogue=z.dialogue||[];
+ const mode=n%5;
+ if(mode===0&&vocab.length){
+  const v=vocab[Math.min(1,vocab.length-1)];
+  return '<section class="card lesson-card variety-card"><div class="section-kicker">THỬ THÁCH 01 · QUICK RECALL</div><h3>🃏 Lật thẻ ghi nhớ</h3><p>Quan sát từ/cụm từ, thử nhớ nghĩa trước khi mở đáp án.</p><div class="vocab-item"><div><b>'+v[0]+'</b><p class="phonetic">'+(v[1]||'')+'</p><button onclick="speak('+JSON.stringify(v[0]).replace(/"/g,"&quot;")+')">🔊 Nghe phát âm</button></div><button onclick="this.nextElementSibling.hidden=false">Lật thẻ</button><div hidden><b>'+v[2]+'</b><p class="muted">'+(v[3]||'')+'</p></div></div></section>';
+ }
+ if(mode===1&&patterns.length){
+  const p=patterns[0],parts=String(p).split(/[–—]/),answer=(parts[0]||p).trim(),prompt=(parts[1]||"Hãy viết lại mẫu câu vừa học").trim();
+  return '<section class="card lesson-card variety-card"><div class="section-kicker">THỬ THÁCH 02 · SENTENCE BUILDER</div><h3>🧩 Xây dựng câu</h3><p>'+prompt+'</p><input id="mini-answer" type="text" placeholder="Nhập mẫu câu bằng ngôn ngữ đang học"><button class="primary" onclick="checkMiniAnswer('+JSON.stringify(answer).replace(/"/g,"&quot;")+')">Kiểm tra câu trả lời</button><div id="mini-result" class="muted"></div></section>';
+ }
+ if(mode===2&&dialogue.length){
+  const line=dialogue[Math.min(1,dialogue.length-1)];
+  return '<section class="card lesson-card variety-card"><div class="section-kicker">THỬ THÁCH 03 · ROLE PLAY</div><h3>🎭 Đóng vai giao tiếp</h3><p><b>Tình huống:</b> Hãy nhập vai '+line[0]+' và nói câu trả lời phù hợp.</p><div class="dialogue-box"><p>'+dialogue.map(v=>'<b>'+v[0]+':</b> '+v[1]).join('<br>')+'</p></div><textarea id="roleplay-answer" rows="3" placeholder="Viết câu trả lời của bạn..."></textarea><button onclick="speak(document.getElementById(\'roleplay-answer\').value)">▶ Nghe câu trả lời</button><p class="muted">Tự đối chiếu với hội thoại mẫu và thử diễn đạt bằng cách khác.</p></section>';
+ }
+ if(mode===3&&z.listening){
+  return '<section class="card lesson-card variety-card"><div class="section-kicker">THỬ THÁCH 04 · LISTENING MISSION</div><h3>🎧 Nhiệm vụ nghe chủ động</h3><p>Nghe một lượt không nhìn transcript, ghi lại từ khóa bạn nhận ra, sau đó nghe lại để kiểm chứng.</p><button class="primary" onclick="speak('+JSON.stringify(z.listening.transcript).replace(/"/g,"&quot;")+')">▶ Bắt đầu nghe</button><textarea rows="3" placeholder="Ghi lại từ khóa hoặc thông tin bạn nghe được..."></textarea></section>';
+ }
+ return '<section class="card lesson-card variety-card"><div class="section-kicker">THỬ THÁCH 05 · WRITING STUDIO</div><h3>✍️ Góc sáng tạo</h3><p>'+(z.writing?z.writing.prompt:(z.practice||'Hãy vận dụng kiến thức vừa học để viết một đoạn ngắn về bản thân.'))+'</p><textarea rows="5" placeholder="Bắt đầu viết câu trả lời của bạn..."></textarea><p class="muted">Tự rà soát: đúng chủ đề · đúng cấu trúc · đủ ý · dễ hiểu.</p></section>';
+}
+function checkMiniAnswer(expected){
+ const input=document.getElementById("mini-answer"),result=document.getElementById("mini-result");
+ const clean=s=>String(s||"").toLowerCase().replace(/[.!?。！？\s]/g,"");
+ const ok=clean(input&&input.value)===clean(expected);
+ if(result)result.innerHTML=ok?"✓ Chính xác! Bạn đã nhớ đúng mẫu câu.":"Chưa khớp hoàn toàn. Đáp án tham khảo: <b>"+expected+"</b>";
+}
+
 function renderLesson(){
  const s=state(),x=langs[li],n=Math.min(s.unlocked,4),z=lessons()[n],english=li===0&&level==="A1"&&window.GZC_ENGLISH_A1,stageName=selectedExamId()?"Nền tảng":level;
  const vocab=(english||z.vocabulary)?z.vocabulary.map(v=>'<div class="vocab-item"><div><b>'+v[0]+'</b> <span class="phonetic">'+v[1]+'</span><p>'+v[2]+'</p><small class="muted">'+v[3]+'</small></div><button onclick="speak('+JSON.stringify(v[0]).replace(/"/g,"&quot;")+')">🔊 Nghe</button></div>').join(''):'<div class="word">'+z.word+'</div><p>'+z.meaning+'</p><button onclick="speak('+JSON.stringify(z.word).replace(/"/g,"&quot;")+')">🔊 Nghe phát âm</button>';
@@ -69,7 +97,7 @@ function renderLesson(){
  '<section class="card lesson-card"><div class="section-kicker">03 · GRAMMAR</div><h3>🧩 Ngữ pháp</h3>'+grammar+(z.patterns?'<h4>Mẫu câu thường dùng</h4><ul>'+z.patterns.map(v=>'<li>'+v+'</li>').join('')+'</ul>':'')+'</section>'+
  '<section class="card lesson-card"><div class="section-kicker">04 · SPEAKING</div><h3>💬 Hội thoại</h3><div class="dialogue-box">'+dialogue+'</div><button class="primary" onclick="playDialogue()">▶ Nghe toàn bộ hội thoại</button></section>'+
  '<section class="card lesson-card"><div class="section-kicker">05 · PRACTICE</div><h3>✍️ Luyện tập</h3><p>'+(z.practice||'Nghe, nhắc lại và tự đặt một câu đơn giản với từ hoặc mẫu câu vừa học.')+'</p><p class="muted">Hãy tự thực hành trước khi chuyển sang phần kiểm tra.</p></section>'+
- '</div>'+renderSkillSections(z)+'<div class="card lesson-actions"><div><h3>Đã sẵn sàng kiểm tra?</h3><p class="muted">Bài kiểm tra được bố trí ở một khu vực riêng, không làm gián đoạn nội dung học.</p></div><button class="primary" onclick="go(\'lesson-test\')">Vào kiểm tra bài học →</button></div>'+
+ '</div>'+renderVarietyActivity(z,n)+renderSkillSections(z)+'<div class="card lesson-actions"><div><h3>Đã sẵn sàng kiểm tra?</h3><p class="muted">Bài kiểm tra được bố trí ở một khu vực riêng, không làm gián đoạn nội dung học.</p></div><button class="primary" onclick="go(\'lesson-test\')">Vào kiểm tra bài học →</button></div>'+
  '<div class="card"><h3>Lộ trình mở khóa</h3>'+lessons().map((v,i)=>'<div class="row">'+(s.done.includes(i)?"✓":i<=s.unlocked?"🔓":"🔒")+' '+v.name+' <span class="pill">'+(s.done.includes(i)?"Hoàn tất":i<=s.unlocked?"Đã mở":"Đã khóa")+'</span></div>').join('')+'</div>';
 }
 function renderLessonTest(){
