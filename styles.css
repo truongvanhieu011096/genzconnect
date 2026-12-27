@@ -61,3 +61,19 @@ small,.muted{font-size:12px}
 .course-level-copy small{font-size:11px;color:#66758c;line-height:1.35}
 .course-level-state{font-size:11px;font-weight:800;color:#3978ef;white-space:nowrap}
 @media(max-width:760px){.course-levels{grid-template-columns:1fr}.course-level-card{min-height:86px}.course-level-heading{grid-column:auto}}
+
+/* International certificate and exam pathway selector */
+.exam-catalog{margin:0 0 20px;padding:22px;background:linear-gradient(145deg,#fff,#f6f9ff);border:1px solid #e2eafb;border-radius:20px}
+.exam-catalog h3{margin:5px 0}
+.exam-catalog>p{margin:5px 0 15px}
+.exam-track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.exam-track-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:15px;text-align:left;border:1px solid #e3eaf5;border-radius:15px;background:#fff}
+.exam-track-card b{font:800 16px "Baloo 2","Nunito",sans-serif;color:#1e3152}
+.exam-track-card span{font-size:12px;font-weight:800;color:#2868df}
+.exam-track-card small{font-size:12px;line-height:1.45;color:#718098}
+.exam-track-card.selected{border:2px solid #3978ef;background:#f0f6ff;box-shadow:0 5px 16px rgba(36,107,253,.09)}
+.exam-selected{margin-top:14px;padding:15px 17px;border-radius:14px;background:#edf4ff;border:1px solid #d8e6ff;line-height:1.6}
+.exam-selected p{margin:5px 0}
+.exam-selected a{display:inline-block;margin:5px 0;color:#1f61d7;font-weight:800;text-decoration:none}
+.exam-note{display:block;margin-top:8px;color:#65758d}
+@media(max-width:600px){.exam-catalog{padding:16px}.exam-track-grid{grid-template-columns:1fr}.exam-track-card{min-height:0}}
