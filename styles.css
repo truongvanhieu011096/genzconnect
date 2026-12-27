@@ -22,3 +22,21 @@ input,select,textarea{
 body{font-size:15px;line-height:1.6}
 p,li,label,.row,.choice,.notice{line-height:1.7}
 small,.muted{font-size:12px}
+
+
+/* Large, visual language selector */
+.language-picker{margin-top:20px;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#fff 0%,#f5f8ff 100%);border:1px solid #e4ecfb;border-radius:24px}
+.language-picker-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.language-picker-heading h2{font-size:clamp(22px,3vw,29px);margin:5px 0}
+.language-picker-heading p{margin:0;color:var(--muted);font-size:14px}
+.language-count{padding:8px 13px;border-radius:30px;background:#eaf1ff;color:var(--blue);font:700 12px "Baloo 2",sans-serif;white-space:nowrap}
+.language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.language-tile{display:flex;align-items:center;gap:17px;min-height:112px;padding:18px 20px;text-align:left;border:1px solid #e5ebf5;border-radius:19px;background:#fff;box-shadow:0 5px 16px rgba(35,75,135,.045);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.language-tile:hover{transform:translateY(-3px);border-color:#9dbbff;box-shadow:0 10px 24px rgba(36,107,253,.11)}
+.language-flag{display:flex;align-items:center;justify-content:center;flex:0 0 68px;width:68px;height:68px;border-radius:19px;background:linear-gradient(145deg,#f1f5ff,#e8f0ff);font-family:"Nunito",sans-serif;font-size:43px;line-height:1}
+.language-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.language-info b{font:800 19px/1.25 "Baloo 2","Nunito",sans-serif;color:#1c2b45}
+.language-info small{font-size:12px;color:var(--muted)}
+.language-arrow{font-size:25px;font-weight:800;color:#8ba9e8}
+@media(min-width:1100px){.language-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.language-grid{grid-template-columns:1fr;gap:10px}.language-tile{min-height:94px;padding:13px 15px}.language-flag{flex-basis:58px;width:58px;height:58px;font-size:37px}.language-info b{font-size:17px}.language-picker{padding:16px;border-radius:19px}}
